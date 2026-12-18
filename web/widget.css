@@ -1,0 +1,114 @@
+.widget-host,
+.widget-host body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+#battery-widget {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border-radius: 24px;
+  position: relative;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px #ffffff22, inset 0 1px 0 #ffffff30;
+  color: #f8fbff;
+  font: 500 12px/1.25 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  user-select: none;
+  --app-region: drag;
+  cursor: grab;
+}
+/* Apply opacity to the combined tint, keeping the readings fully opaque. */
+#battery-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(100% 145% at 0% 0%, #7ef4d02b, transparent 73%),
+    radial-gradient(85% 140% at 100% 0%, #a4b3fe24, transparent 75%),
+    linear-gradient(140deg, #202932, #121923);
+  opacity: 25%;
+}
+.battery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  grid-auto-rows: 118px;
+  align-content: start;
+  gap: 12px 6px;
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-color: #ffffff60 transparent;
+  scrollbar-width: thin;
+  scroll-snap-type: y proximity;
+  overscroll-behavior: contain;
+}
+.battery-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: start;
+  text-shadow: 0 1px 3px #0b1429a6;
+  --app-region: drag;
+}
+.battery-list:has(> :nth-child(7)) { --app-region: no-drag; }
+.battery-item svg {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+}
+.battery-track, .battery-arc {
+  fill: none;
+  stroke-width: 5.5;
+}
+.battery-track {
+  stroke: #f1f8ff29;
+}
+.battery-arc {
+  stroke: #65efb5;
+  stroke-linecap: round;
+}
+.battery-item strong {
+  font: 600 21px/27px "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  letter-spacing: -0.5px;
+  margin-top: 4px;
+}
+.battery-item span {
+  max-width: 100%;
+  color: #d5dee7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.battery-item.low .battery-arc { stroke: #ff9b68; }
+.battery-item.low strong { color: #ffb589; }
+.battery-item.unknown { color: #b4bfca; }
+.battery-item.unknown strong { font-size: 14px; letter-spacing: 0; }
+#battery-widget[data-count="0"] .battery-list { grid-template-columns: 1fr; }
+#battery-widget[data-count="0"] strong { display: none; }
+#battery-widget[data-count="0"] span { margin-top: 10px; font-size: 14px; }
+#battery-widget[data-count="0"] .battery-item { justify-content: center; }
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #battery-widget::before { background: #19232d; opacity: 1; }
+}
+.prototype #battery-widget {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  width: 318px;
+  height: 276px;
+  backdrop-filter: blur(24px);
+  box-shadow: inset 0 0 0 1px #ffffff26, 0 18px 45px #07101d40;
+  touch-action: none;
+}
+.prototype #battery-widget:is([data-count="0"], [data-count="2"], [data-count="4"]) { width: 226px; }
+.prototype #battery-widget[data-count="1"] { width: 144px; }
+.prototype #battery-widget:is([data-count="0"], [data-count="1"], [data-count="2"], [data-count="3"]) { height: 146px; }

@@ -1,0 +1,7 @@
+{
+  "name": "BattBuddy",
+  "identifier": "app.battbuddy.desktop",
+  "version": "0.3.4",
+  "icon": "internal/icon/logo.png",
+  "out": "dist"
+}

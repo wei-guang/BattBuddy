@@ -1,0 +1,7 @@
+/build/
+/dist/
+/.mygo/
+*.syso
+*.exe
+*.test
+node_modules/

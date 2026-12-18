@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" class="prototype">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BattBuddy · 交互原型</title>
+    <link rel="stylesheet" href="web/style.css" />
+    <link rel="stylesheet" href="web/widget.css" />
+    <script src="web/widget.js" defer></script>
+    <script src="web/demo.js" defer></script>
+    <script src="web/app.js" defer></script>
+  </head>
+  <body>
+    <section id="battery-widget" aria-label="蓝牙设备电量" hidden></section>
+    <div class="desktop">
+      <div id="surface">
+        <main id="panel"></main>
+        <button id="rail" type="button" aria-label="展开 BattBuddy"></button>
+      </div>
+      <button id="restore" hidden>打开 BattBuddy</button>
+    </div>
+    <aside>
+      <div>交互原型 · 模拟数据</div>
+      <nav aria-label="切换模拟场景">
+        <button data-case="full">已连接</button>
+        <button data-case="low">低电量</button>
+        <button data-case="idle">未连接</button>
+        <button data-case="many">多设备</button>
+        <button data-case="empty">无设备</button>
+      </nav>
+      <label class="sample-count" hidden>
+        模拟设备
+        <input type="range" min="1" id="count" step="1" />
+        <output for="count"></output>
+      </label>
+    </aside>
+  </body>
+</html>
